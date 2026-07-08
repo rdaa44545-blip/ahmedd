@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="nav">
+        <div class="logo">
+            <img src="shadow-logo.png" alt="Shadow Logo" width="90">
+        </div>
+        <nav class="nav-links">
+            <span class="span"><a href="./index.html">HOME</a></span>
+            <span class="span"><a href="#">ABOUT</a></span>
+            <span class="span"><a href="#">CONTACT</a></span>
+            <button type="button" id="boomBtn" class="boom-btn">BOOM</button>
+        </nav>
+    </header>
+
+    <main id="stage" class="stage">
+
+        <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+        <section class="intro">
+            <h1 id="introTitle">اختار لعبة من المكتبة</h1>
+            <p>حرّك الماوس على أي كتاب عشان تشوف صورته كاملة، ودوس عليه عشان تفتحه</p>
+        </section>
+
+        <div class="shelf-unit">
+            <div class="shelf-row" id="shelf">
+                <!-- الكتب هتتضاف هنا تلقائياً من games.js -->
+            </div>
+            <div class="shelf-board"></div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>ahmedreda-كوبي رايت يا حرامي هصوت و الم عليك الناس يا لاااااااااااااااااااهوي</p>
+    </footer>
+
+    <!-- الكتاب اللي بيتفتح لما تدوس على أي لعبة: صفحاته فعلياً بتتقلب واحدة ورا التانية -->
+    <div class="zoom-overlay" id="zoomOverlay">
+        <div class="book" id="zoomBook">
+            <button class="zoom-close" id="zoomClose" aria-label="close">&times;</button>
+
+            <div class="book-spread">
+                <!-- صفحة الشمال: ثابتة، بتوري فن غلاف اللعبة طول الوقت -->
+                <div class="page-left" id="pageLeft"></div>
+
+                <!-- صفحة اليمين: عبارة عن كومة صفحات، أول صفحتين بيتقلبوا يكشفوا معلومات اللعبة -->
+                <div class="page-right-stack">
+
+                    <!-- الصفحة النهائية: معلومات اللعبة، بتبان بعد ما آخر صفحة تتقلب -->
+                    <div class="page-right final-page">
+                        <h2 id="zoomTitle"></h2>
+                        <p class="world-mood" id="zoomMood"></p>
+                        <p class="mechanics-label">Mechanics</p>
+                        <ul id="zoomMechanics"></ul>
+                    </div>
+
+                    <!-- الصفحة التانية اللي بتتقلب: صفحة عنوان انتقالية -->
+                    <div class="turning-page turn-page-2" id="turnPage2">
+                        <div class="page-face page-face-front turn-page-title" id="pageTwoFront"></div>
+                        <div class="page-face page-face-back"></div>
+                    </div>
+
+                    <!-- الصفحة الأولى اللي بتتقلب: الغلاف نفسه -->
+                    <div class="turning-page turn-page-1" id="turnPage1">
+                        <div class="page-face page-face-front" id="coverFront"></div>
+                        <div class="page-face page-face-back"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- كريبر ماين كرافت: ثابت في مكانه، وعينيه بس بتتبع الماوس -->
+    <div class="creeper-wrap" id="creeperWrap" aria-hidden="true">
+        <div class="creeper" id="creeper"></div>
+        <div class="creeper-eye creeper-eye-left" id="eyeLeft">
+            <div class="creeper-pupil" id="pupilLeft"></div>
+        </div>
+        <div class="creeper-eye creeper-eye-right" id="eyeRight">
+            <div class="creeper-pupil" id="pupilRight"></div>
+        </div>
+    </div>
+
+    <script src="games.js"></script>
+    <script src="event.js"></script>
+    <script src="creeper.js"></script>
+</body>
+</html>

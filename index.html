@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="login-wrap">
+        <div class="login-logo">
+            <img src="shadow-logo.png" alt="Shadow Logo" width="130">
+        </div>
+
+        <div class="foorm">
+            <div class="auth-tabs" id="authTabs">
+                <button type="button" class="auth-tab active" id="tabSignup" data-mode="signup">Sign Up</button>
+                <button type="button" class="auth-tab" id="tabLogin" data-mode="login">Log In</button>
+            </div>
+
+            <form id="loginForm" method="post">
+                <div class="field-name" id="fieldName">
+                    <input type="text" id="name" name="name" placeholder="your name">
+                </div>
+                <input type="email" id="email" name="email" placeholder="your email" required>
+                <input type="password" id="password" name="password" placeholder="password" required>
+                <button type="submit" id="submitBtn">SIGN UP</button>
+                <h3 id="ddd"></h3>
+            </form>
+        </div>
+    </div>
+
+    <script src="matrix.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

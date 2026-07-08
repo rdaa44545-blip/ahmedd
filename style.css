@@ -1,0 +1,911 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+:root {
+    --nav-bg: #000;
+    --page-bg: #000;
+    --text: #f2f2f2;
+    --text-muted: #999;
+    --card-bg: #000;
+    --border: rgba(255, 0, 0, 0.35);
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Navbar (تصميم Shadow الأصلي) ===== */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000;
+    padding: 12px 5%;
+    box-shadow: 0 0 40px 5px rgba(255, 0, 0, 0.4);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo img {
+    display: block;
+    max-width: 90px;
+    width: 100%;
+    height: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.span {
+    position: relative;
+    display: inline-flex;
+}
+
+.span a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.span::before {
+    content: "";
+    height: 2px;
+    width: 0%;
+    bottom: -4px;
+    left: 0;
+    position: absolute;
+    background-color: red;
+    transition: width 0.5s ease;
+}
+
+.span:hover::before {
+    width: 100%;
+}
+
+.span:hover a {
+    color: #4a90d9;
+}
+
+.boom-btn {
+    background: linear-gradient(180deg, #ff4d4d, #7a0d0d);
+    color: #fff;
+    border: 1px solid #3a0d0d;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 10px 1px rgba(255, 0, 0, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boom-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px 3px rgba(255, 60, 0, 0.8);
+}
+
+.boom-btn:active {
+    transform: scale(0.95);
+}
+
+/* ===== صفحة تسجيل الدخول (index.html) ===== */
+.login-body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #000;
+}
+
+#matrixCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.login-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.login-logo img {
+    filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.6));
+}
+
+.foorm {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.75);
+    box-shadow: 0 0 35px 5px rgba(255, 0, 0, 0.5);
+    border-radius: 20px;
+    padding: 28px 24px;
+    backdrop-filter: blur(3px);
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 4px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.auth-tab:hover {
+    color: var(--text);
+}
+
+.auth-tab.active {
+    background: linear-gradient(180deg, #ff4d4d, #7a0d0d);
+    color: #fff;
+    box-shadow: 0 0 10px 1px rgba(255, 0, 0, 0.5);
+}
+
+.foorm form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.field-name {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
+    opacity: 1;
+    overflow: hidden;
+}
+
+.field-name.collapsed {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: -14px;
+}
+
+.field-name input {
+    min-height: 0;
+    width: 100%;
+}
+
+.foorm input {
+    border-radius: 10px;
+    font-size: 16px;
+    padding: 12px 15px;
+    border: none;
+    outline: none;
+}
+
+.foorm input:hover,
+.foorm input:focus {
+    box-shadow: 0 0 6px 3px rgba(212, 7, 7, 0.6);
+    transition: 0.4s ease;
+}
+
+.foorm button {
+    border-radius: 10px;
+    font-size: 17px;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: #fff;
+    color: #000;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.foorm button:hover {
+    box-shadow: 0 0 10px 3px rgba(255, 0, 0, 0.6);
+    transform: scale(1.05);
+}
+
+#ddd {
+    font-size: 14px;
+    min-height: 20px;
+    color: #ff6b6b;
+}
+
+/* ===== Stage (المكان اللي بيتغير حسب اللعبة) ===== */
+.stage {
+    flex: 1;
+    --stage-bg: var(--page-bg);
+    --stage-accent: #4a90d9;
+    background-color: var(--stage-bg);
+    transition: background-color 0.6s ease;
+    padding: 40px 5% 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ===== طبقة العناصر الطايرة في الخلفية ===== */
+.ambient-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ambient-item {
+    position: absolute;
+    bottom: -40px;
+    opacity: 0.55;
+    animation-name: ambientFloat;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes ambientFloat {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.55;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(var(--drift, 0px), -115vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* بلوكة تراب صغيرة طايرة (مايكرافت) */
+.ambient-block {
+    background-color: #6b4428;
+    background-image:
+        linear-gradient(#6a9634 0 30%, transparent 30%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.2) 0 3px, transparent 3px 6px);
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgba(123, 211, 137, 0.4);
+}
+
+/* خاتم دهب صغير طاير (Elden Ring) */
+.ambient-ring {
+    border-radius: 50%;
+    border: 3px solid #d9a441;
+    background: transparent;
+    box-shadow: 0 0 8px rgba(217, 164, 65, 0.7), inset 0 0 4px rgba(255, 220, 150, 0.6);
+}
+
+/* ورقة شجر طايرة (Stardew Valley) */
+.ambient-leaf {
+    font-size: 16px;
+    filter: drop-shadow(0 0 4px rgba(164, 214, 94, 0.6));
+}
+
+/* خيوط عنكبوت طايرة (Spider-Man) */
+.ambient-web {
+    font-size: 18px;
+    filter: drop-shadow(0 0 4px rgba(226, 54, 54, 0.6));
+}
+
+/* شرر متوهج طاير (Hollow Knight) */
+.ambient-ember {
+    border-radius: 50%;
+    background: radial-gradient(circle, #d6ffe8 0%, #4fb3c9 55%, transparent 100%);
+    box-shadow: 0 0 10px rgba(127, 208, 224, 0.8);
+}
+
+/* تشويش شاشة قديمة طاير (R.E.P.O) */
+.ambient-static {
+    background-color: rgba(200, 210, 200, 0.5);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+    border-radius: 1px;
+}
+
+/* ضباب جبل خفيف طاير (PEAK) */
+.ambient-mist {
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 70%);
+    filter: blur(1px);
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.intro h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.intro p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+/* ===== وحدة الرف (زي رف أفلام حقيقي) ===== */
+.shelf-unit {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    position: relative;
+    z-index: 1;
+}
+
+.shelf-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    padding: 20px 20px 0;
+    flex-wrap: wrap;
+    background: linear-gradient(180deg, rgba(255, 0, 0, 0.05), transparent);
+}
+
+.spine {
+    width: 46px;
+    height: 190px;
+    background-color: var(--spine-bg, #1a1a1a);
+    background-size: cover;
+    background-position: center;
+    border-radius: 3px 3px 0 0;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-shadow: 0 0 8px 0 rgba(255, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s ease, box-shadow 0.3s ease;
+    transform: rotate(var(--tilt, 0deg));
+    outline: none;
+    overflow: hidden;
+}
+
+.spine:nth-child(3n+1) { --tilt: -1.5deg; }
+.spine:nth-child(3n+2) { --tilt: 1deg; }
+.spine:nth-child(3n)   { --tilt: -0.5deg; }
+
+.spine:hover,
+.spine:focus-visible {
+    width: 190px;
+    transform: translateY(-14px) rotate(0deg);
+    box-shadow: 0 14px 30px 0 rgba(255, 0, 0, 0.6);
+    z-index: 3;
+}
+
+/* كابشن اسم اللعبة، بيبان لما الكتاب يتحول مربع */
+.spine-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px 6px 8px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spine:hover .spine-caption,
+.spine:focus-visible .spine-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.shelf-board {
+    height: 14px;
+    background: linear-gradient(180deg, #3a2418, #1a0f09);
+    border-radius: 2px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 0, 0, 0.15);
+}
+
+/* ===== بلوكة تراب مايكرافت (تصميم CSS أصلي مش صورة حقيقية) ===== */
+.dirt-block {
+    background-color: #6b4428;
+    background-image:
+        linear-gradient(#6a9634 0 22%, transparent 22%),
+        repeating-linear-gradient(45deg, rgba(0,0,0,0.15) 0 5px, transparent 5px 10px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0 5px, transparent 5px 10px);
+    image-rendering: pixelated;
+}
+
+/* ===== Overlay التكبير ===== */
+.zoom-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: background 0.4s ease, opacity 0.4s ease;
+    padding: 20px;
+}
+
+.zoom-overlay.active {
+    background: rgba(0, 0, 0, 0.85);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.book {
+    --from-x: 0px;
+    --from-y: 0px;
+    --accent: #4a90d9;
+    width: 100%;
+    max-width: 760px;
+    max-height: 85vh;
+    background: #0a0a0a;
+    border-radius: 16px;
+    box-shadow: 0 0 50px 8px rgba(255, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    perspective: 1800px;
+    transform: translate(var(--from-x), var(--from-y)) scale(0.12);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.zoom-overlay.active .book {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+}
+
+.zoom-close {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* ===== توزيعة الكتاب من جوه: صفحة شمال ثابتة + كومة صفحات يمين بتتقلب ===== */
+.book-spread {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 340px;
+    max-height: 85vh;
+    perspective: 1800px;
+}
+
+.page-left {
+    flex: 1 1 240px;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    padding: 20px;
+    background-size: cover;
+    background-position: center;
+}
+
+.page-right-stack {
+    position: relative;
+    flex: 2 1 320px;
+    min-height: 340px;
+}
+
+.page-right.final-page {
+    position: absolute;
+    inset: 0;
+    padding: 28px 24px;
+    overflow-y: auto;
+}
+
+.page-right h2 {
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.page-right .world-mood {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.page-right .mechanics-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.page-right ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.page-right li {
+    padding-right: 14px;
+    border-right: 3px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ===== الصفحات اللي فعلياً بتتقلب، واحدة ورا التانية، زي ما تقلب ورق كتاب حقيقي ===== */
+.turning-page {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    transform: rotateY(0deg);
+    transition: transform 0.85s cubic-bezier(0.45, 0, 0.2, 1);
+    z-index: 6;
+}
+
+.turn-page-2 {
+    z-index: 5;
+}
+
+.turning-page.flip {
+    transform: rotateY(-172deg);
+}
+
+/* ظل الطية على حرف الصفحة وهي بتتقلب، عشان تحس إنها ورقة حقيقية بتتلف مش باب بيتفتح */
+.turning-page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.45), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.turning-page.flip::after {
+    opacity: 1;
+}
+
+.page-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    padding: 20px;
+    background-size: cover;
+    background-position: center;
+}
+
+.page-face-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #1a1a1a, #050505);
+}
+
+.turn-page-title {
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+/* بلوكة تراب مايكرافت (تصميم CSS أصلي مش صورة حقيقية) داخل صفحة الغلاف */
+.page-face.dirt-block,
+.page-left.dirt-block {
+    min-height: 220px;
+}
+
+/* ===== كريبر ماين كرافت: ثابت في مكانه، عينيه بس بتتحرك ===== */
+.creeper-wrap {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 60px;
+    height: 60px;
+    z-index: 65;
+    pointer-events: none;
+}
+
+.creeper-wrap.screen-shake {
+    animation: screenShake 0.5s ease;
+}
+
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-6px, 3px); }
+    40% { transform: translate(5px, -4px); }
+    60% { transform: translate(-4px, -3px); }
+    80% { transform: translate(6px, 4px); }
+}
+
+.creeper {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+    transform-origin: center;
+    position: relative;
+}
+
+.creeper-px {
+    background-color: #4a8f3c;
+}
+
+.creeper-px-dark {
+    background-color: #0e1a0d;
+}
+
+/* عيون الكريبر: ثابتة في مكانها، الحدقة جواها بس بتتحرك */
+.creeper-eye {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background-color: #0e1a0d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.creeper-eye-left {
+    top: 7px;
+    left: 7px;
+}
+
+.creeper-eye-right {
+    top: 7px;
+    right: 7px;
+}
+
+.creeper-pupil {
+    width: 6px;
+    height: 6px;
+    background-color: #d8ffb0;
+    box-shadow: 0 0 4px rgba(216, 255, 176, 0.8);
+    transition: transform 0.08s linear;
+}
+
+/* الكريبر بيهتز ويشع وهو "بيشحن" لما الماوس يقرب من زرار BOOM */
+.creeper.charging {
+    animation: creeperCharge 0.35s infinite;
+}
+
+@keyframes creeperCharge {
+    0%, 100% {
+        transform: translate(0, 0);
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6)) brightness(1);
+    }
+    25% {
+        transform: translate(-1px, 1px);
+        filter: drop-shadow(0 0 10px rgba(255, 220, 150, 0.8)) brightness(1.3);
+    }
+    50% {
+        transform: translate(1px, -1px);
+        filter: drop-shadow(0 0 14px rgba(255, 180, 100, 0.9)) brightness(1.5);
+    }
+    75% {
+        transform: translate(-1px, -1px);
+        filter: drop-shadow(0 0 10px rgba(255, 220, 150, 0.8)) brightness(1.3);
+    }
+}
+
+.creeper.exploding {
+    animation: creeperBoom 0.75s ease forwards;
+}
+
+@keyframes creeperBoom {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6)) brightness(1);
+    }
+    15% {
+        transform: scale(1.25);
+        filter: drop-shadow(0 0 25px rgba(255, 220, 150, 1)) brightness(2.5);
+    }
+    35% {
+        transform: scale(2.2);
+        filter: drop-shadow(0 0 40px rgba(255, 140, 0, 1)) brightness(3);
+        opacity: 0.85;
+    }
+    65% {
+        transform: scale(3.2);
+        filter: drop-shadow(0 0 55px rgba(255, 70, 0, 1)) brightness(3.5);
+        opacity: 0.4;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+/* ===== Responsive ===== */
+
+/* تابلت وشاشات متوسطة */
+@media (max-width: 900px) {
+    .shelf-row {
+        gap: 10px;
+    }
+
+    .book-spread {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .spine {
+        width: 36px;
+        height: 150px;
+    }
+
+    .spine:hover,
+    .spine:focus-visible {
+        width: 150px;
+    }
+
+    .book {
+        max-width: 100%;
+    }
+
+    .book-spread {
+        flex-direction: column;
+    }
+
+    .page-left {
+        min-height: 160px;
+    }
+
+    .foorm {
+        max-width: 100%;
+        padding: 22px 18px;
+    }
+
+    .intro h1 {
+        font-size: 21px;
+    }
+
+    .intro p {
+        font-size: 13px;
+        padding: 0 6px;
+    }
+
+    .creeper-wrap {
+        width: 46px;
+        height: 46px;
+        bottom: 16px;
+        left: 16px;
+    }
+
+    .creeper-eye {
+        width: 11px;
+        height: 11px;
+    }
+}
+
+/* موبايل صغير */
+@media (max-width: 420px) {
+    .login-logo img {
+        width: 100px;
+    }
+
+    .foorm {
+        padding: 18px 14px;
+        border-radius: 16px;
+    }
+
+    .auth-tab {
+        font-size: 13px;
+        padding: 10px 4px;
+    }
+
+    .foorm input {
+        font-size: 16px;
+        padding: 11px 12px;
+    }
+
+    .spine {
+        width: 30px;
+        height: 130px;
+    }
+
+    .spine:hover,
+    .spine:focus-visible {
+        width: 130px;
+    }
+
+    .zoom-close {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+
+    .page-right.final-page {
+        padding: 20px 16px;
+    }
+}
+
+/* لمسة: كل الأزرار تبقى بحجم يريح إصبع المستخدم على الموبايل */
+@media (hover: none) and (pointer: coarse) {
+    .boom-btn,
+    .auth-tab,
+    .foorm button,
+    .zoom-close {
+        min-height: 44px;
+    }
+
+    .spine {
+        cursor: pointer;
+    }
+}
